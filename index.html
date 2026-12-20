@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>햄쥐 커미션 안내</title>
 <meta name="claude:search" content="3D 버츄얼 아바타 커미션 안내 페이지. 작업 종류와 가격, 종류별 포트폴리오, 협업 작가, 작업 순서, 확인 사항, 보유 아바타, 금액이 계산되고 복사되는 문의 양식이 있다. 연핑크 둥근 박스 디자인.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
 :root{color-scheme:light;--ink:#5E434A;--sub:#86666E;--rose:#C9495F;--pink:#FFC9C6;--pale:#FFEAE7;--box:#FFF6F4;--line:#FBD6D1}
 *{box-sizing:border-box;min-width:0}
@@ -149,6 +149,8 @@ main .hero .slot{height:340px;margin:20px 20px 20px 0;display:flex;align-items:c
 @media(max-width:700px){.strip button{flex-basis:84%}.lb{min-height:500px;padding:62px 10px 20px;left:-8px;right:-8px}.lb .rd{width:42px;height:42px}.lb .pv{left:8px}.lb .nx{right:8px}.hero.solo div{padding:40px 22px}}
 @media(prefers-reduced-motion:reduce){.lb{animation:none}}
 button,.btn,a,summary,.op,.strip img,input,select,textarea{transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s,translate .16s,scale .3s}button:not(:disabled),summary,select,label.op,.agree{cursor:pointer}.strip{padding-top:8px}
+/* 본문 글씨 */
+body,button,input,textarea,select,.av small{font-family:"Gowun Dodum",Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif}
 /* 색감과 효과 */
 :root{--pt:#D9627A;--g:linear-gradient(180deg,#FFE0DE,#FFC9CB);--glow:0 8px 22px rgba(240,140,150,.30)}
 main>header,main>section{background:#FFFAF9;border:1px solid #FFEBE8;box-shadow:5px 7px 20px rgba(214,150,156,.15),-4px -4px 14px #fff}
@@ -277,7 +279,7 @@ const rd=(a,b)=>a+Math.random()*(b-a);let id=0;
 const heart=()=>{const g='pg'+id++;return`<svg viewBox="0 0 24 24"><defs><linearGradient id="${g}" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#FFD3D6"/><stop offset="1" stop-color="#F27F92"/></linearGradient></defs><path fill="url(#${g})" d="M12 20.500C6.500 16.800 2.500 13 2.500 8.700 2.500 5.800 4.700 4 7.100 4c2 0 3.700 1.100 4.900 3 1.200-1.900 2.900-3 4.900-3 2.400 0 4.600 1.800 4.600 4.700 0 4.300-4 8.100-9.500 11.800z"/><path d="M5.600 9q.1-2.200 2-2.700" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></svg>`},star=()=>'<svg viewBox="0 0 24 24"><path fill="#FFABB3" stroke="#fff" stroke-width=".8" d="M12 1c.7 7.200 3.800 10.300 11 11-7.200.7-10.300 3.800-11 11-.7-7.200-3.800-10.300-11-11 7.200-.7 10.300-3.800 11-11z"/></svg>',dot=()=>'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#FFC3C6" stroke-width="4"/></svg>';
 const KIND=[heart,star,heart,dot,heart,star,dot];
 const pop=e=>{if(!e.isPrimary||e.button>0||matchMedia('(prefers-reduced-motion:reduce)').matches||box.childElementCount>42)return;
-KIND.forEach((k,i)=>{const z=k===heart?rd(15,23):k===star?rd(13,19):rd(5,8),t=-2.75+i*.39+rd(-.14,.14),d=rd(30,60),x=Math.cos(t)*d,y=Math.sin(t)*d,r=rd(-22,22),w=rd(-7,7),p=document.createElement('i');p.style.cssText=`left:${e.clientX-z/2}px;top:${e.clientY-z/2}px;width:${z}px;height:${z}px`;p.innerHTML=k();box.append(p);
+KIND.forEach((k,i)=>{const z=k===heart?rd(12,18):k===star?rd(10,15):rd(4,6),t=-2.75+i*.39+rd(-.14,.14),d=rd(26,50),x=Math.cos(t)*d,y=Math.sin(t)*d,r=rd(-22,22),w=rd(-7,7),p=document.createElement('i');p.style.cssText=`left:${e.clientX-z/2}px;top:${e.clientY-z/2}px;width:${z}px;height:${z}px`;p.innerHTML=k();box.append(p);
 p.animate([{transform:'translate(0,0) scale(.1)',opacity:0,easing:'cubic-bezier(.15,.75,.3,1)'},{opacity:1,offset:.1},{transform:`translate(${x}px,${y}px) scale(1) rotate(${r}deg)`,opacity:1,offset:.42,easing:'ease-in-out'},{transform:`translate(${x+w}px,${y-rd(16,28)}px) scale(.75) rotate(${-r*.5}deg)`,opacity:0}],{duration:rd(480,680),fill:'forwards'}).onfinish=()=>p.remove()})};
 addEventListener('pointerdown',e=>e.pointerType==='mouse'&&pop(e),true);addEventListener('pointerup',e=>e.pointerType!=='mouse'&&pop(e),true)}
 
